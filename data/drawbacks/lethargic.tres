@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DrawbackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/drawback_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lethargic"
+display_name = "Aletargado"
+rarity = 1
+value = 0.12
+radius = 0
+requires_ability = true
+ai_cost = 2.75
+description = "Sus cooldowns duran 12% más."

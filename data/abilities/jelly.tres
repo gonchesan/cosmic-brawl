@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"jelly"
+display_name = "Jalea real"
+rarity = 2
+cooldown = 14.0
+power = 0.15
+duration = 0.0
+reach = 0
+radius = 2
+max_targets = 99
+icon = "J"
+color = Color(1.0, 0.70, 0.85, 1)
+description = "Cura 15% de la vida máxima a aliados a 2 celdas."

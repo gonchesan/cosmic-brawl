@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"frenzy"
+display_name = "Frenesí"
+rarity = 2
+cooldown = 15.0
+power = 0.6
+duration = 5.0
+reach = 0
+radius = 0
+max_targets = 1
+icon = "F"
+color = Color(0.90, 0.30, 0.90, 1)
+description = "Aumenta 60% la velocidad de ataque por 5 s."

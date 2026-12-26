@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://src/data/species_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ant"
+display_name = "Hormiga soldado"
+reach = 1
+attack_name = "Lanza y mordida"
+color = Color(0.82, 0.24, 0.16, 1)
+accent = Color(0.45, 0.10, 0.08, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DrawbackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/drawback_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"heavy_legs"
+display_name = "Patas pesadas"
+rarity = 0
+value = 0.2
+radius = 0
+requires_ability = false
+ai_cost = 1.75
+description = "Se mueve 20% más lento."

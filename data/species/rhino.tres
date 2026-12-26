@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://src/data/species_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rhino"
+display_name = "Escarabajo rinoceronte"
+reach = 1
+attack_name = "Cornada"
+color = Color(0.50, 0.27, 0.13, 1)
+accent = Color(0.95, 0.78, 0.45, 1)

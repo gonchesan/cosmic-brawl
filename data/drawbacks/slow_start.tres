@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DrawbackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/drawback_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slow_start"
+display_name = "Despertar lento"
+rarity = 0
+value = 1.0
+radius = 0
+requires_ability = false
+ai_cost = 2.0
+description = "No actúa el primer segundo."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"acid"
+display_name = "Bomba de ácido"
+rarity = 2
+cooldown = 10.0
+power = 1.8
+duration = 0.0
+reach = 4
+radius = 1
+max_targets = 99
+icon = "A"
+color = Color(0.65, 0.95, 0.20, 1)
+description = "Hace 180% del ataque en un área de 1 celda."
