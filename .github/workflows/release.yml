@@ -1,0 +1,95 @@
+name: Release legacy
+
+# Un tag legacy-* publica la versión legacy. A mano, solo deja el zip como artefacto de prueba.
+on:
+  push:
+    tags: ["legacy-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT: 4.7.2
+  EDITOR_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+  TEMPLATES_SHA512: ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # Solo se guardan el editor y las plantillas de Windows, no el paquete de 1,3 GB.
+      - uses: actions/cache@v6
+        id: godot
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT }}-windows-1
+
+      - name: Instalar Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/$GODOT-stable"
+          cd "$RUNNER_TEMP"
+          curl -sSfL --retry 3 --parallel \
+            -o editor.zip "$base/Godot_v$GODOT-stable_linux.x86_64.zip" \
+            -o templates.tpz "$base/Godot_v$GODOT-stable_export_templates.tpz"
+          echo "$EDITOR_SHA512  editor.zip" | sha512sum -c
+          echo "$TEMPLATES_SHA512  templates.tpz" | sha512sum -c
+          mkdir -p ~/godot
+          unzip -q editor.zip
+          mv "Godot_v$GODOT-stable_linux.x86_64" ~/godot/godot
+          chmod +x ~/godot/godot
+          target=~/.local/share/godot/export_templates/$GODOT.stable
+          mkdir -p "$target"
+          unzip -q -j templates.tpz templates/version.txt 'templates/windows_*_x86_64*.exe' -d "$target"
+          rm editor.zip templates.tpz
+
+      - name: Importar el proyecto
+        run: ~/godot/godot --headless --path . --import
+
+      # Exige el resumen: un script que no carga no cuenta como aprobado.
+      - name: Tests
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . -s res://tests/run_tests.gd 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          grep -q "comprobaciones, 0 fallas" "$RUNNER_TEMP/tests.log"
+
+      - name: Exportar y comprimir
+        run: |
+          mkdir -p build/zip
+          ~/godot/godot --headless --path . --export-release "Windows Desktop" build/zip/BugBrawl.exe
+          test -s build/zip/BugBrawl.exe
+          cp LICENSE build/zip/LICENSE.txt
+          cp THIRD_PARTY_NOTICES.txt build/zip/
+          cd build/zip
+          zip -9 "../BugBrawl-legacy-windows.zip" ./*
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: build/*.zip
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+      - name: Crear el Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Sin --latest: la versión destacada sigue siendo la de Cosmic Brawl.
+        run: |
+          gh release create "$GITHUB_REF_NAME" ./*.zip --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --prerelease --latest=false --title "Bug Brawl (legacy)" \
+            --notes "La versión anterior de Cosmic Brawl, con insectos guerreros. Extraé el zip y abrí BugBrawl.exe."
