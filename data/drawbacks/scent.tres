@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DrawbackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/drawback_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"scent"
+display_name = "Señal delatora"
+rarity = 2
+value = 0.12
+radius = 3
+ai_cost = 5.0
+description = "Los enemigos a 3 celdas lo eligen primero y recibe 12% más de daño."

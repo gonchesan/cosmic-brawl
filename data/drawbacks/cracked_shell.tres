@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DrawbackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/drawback_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cracked_shell"
+display_name = "Blindaje agrietado"
+rarity = 1
+value = 0.06
+radius = 0
+ai_cost = 3.0
+description = "Recibe 6% más de daño."

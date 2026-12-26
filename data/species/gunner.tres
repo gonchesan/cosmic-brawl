@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://src/data/species_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gunner"
+display_name = "Artillero de plasma"
+reach = 4
+trait_id = &"splash"
+trait_text = "Salpica 30% del daño alrededor"
+trait_value = 0.3
+attack_name = "Cañón de plasma"
+color = Color(0.22, 0.46, 0.86, 1)
+accent = Color(1.0, 0.55, 0.15, 1)

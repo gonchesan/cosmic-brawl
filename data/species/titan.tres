@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://src/data/species_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"titan"
+display_name = "Titán de cuarzo"
+reach = 1
+trait_id = &"quartz"
+trait_text = "Recibe 6% menos de daño"
+trait_value = 0.06
+attack_name = "Puño de cristal"
+color = Color(0.48, 0.43, 0.66, 1)
+accent = Color(1.0, 0.5, 0.82, 1)

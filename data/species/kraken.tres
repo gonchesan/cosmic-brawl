@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://src/data/species_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"kraken"
+display_name = "Kraken terrestre"
+reach = 1
+trait_id = &"grip"
+trait_text = "Cada 4.º golpe aturde 0,5 s"
+trait_value = 4.0
+attack_name = "Latigazo de tentáculos"
+color = Color(0.95, 0.42, 0.28, 1)
+accent = Color(1.0, 0.8, 0.58, 1)

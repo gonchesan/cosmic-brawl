@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AIProfile" format=3]
+
+[ext_resource type="Script" path="res://src/data/ai_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"artillery"
+display_name = "Artillera"
+stat_weights = PackedFloat32Array(1.0, 1.35, 0.85, 1.1, 1.0)
+ability_weights = {"acid": 1.5, "volley": 1.3}
+epic_bonus = 0.0
+noise = 0.12

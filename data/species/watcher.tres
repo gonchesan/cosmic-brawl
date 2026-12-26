@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://src/data/species_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"watcher"
+display_name = "Ojo vigía"
+reach = 4
+trait_id = &"hunter"
+trait_text = "Apunta al de menos vida a su alcance"
+trait_value = 0.0
+attack_name = "Rayo ocular"
+color = Color(1.0, 0.76, 0.14, 1)
+accent = Color(0.95, 0.25, 0.35, 1)

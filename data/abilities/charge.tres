@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"charge"
+display_name = "Embestida"
+rarity = 1
+cooldown = 8.0
+power = 1.5
+duration = 1.0
+reach = 3
+radius = 0
+melee_only = true
+max_targets = 1
+icon = "E"
+color = Color(0.95, 0.55, 0.25, 1)
+description = "Carga hasta 3 celdas, hace 150% del ataque y aturde 1 s."

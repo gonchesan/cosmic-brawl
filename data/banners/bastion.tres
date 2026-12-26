@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BannerData" format=3]
+
+[ext_resource type="Script" path="res://src/data/banner_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bastion"
+display_name = "Estandarte del bastión"
+description = "Tu capitán y los aliados cerca de él reciben 12% menos de daño."
+value = 0.12
+color = Color(0.35, 0.62, 0.95, 1)

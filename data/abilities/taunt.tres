@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"taunt"
+display_name = "Provocación"
+rarity = 1
+cooldown = 12.0
+power = 0.0
+duration = 3.0
+reach = 0
+radius = 2
+melee_only = true
+max_targets = 99
+icon = "P"
+color = Color(0.95, 0.35, 0.35, 1)
+description = "Obliga a los enemigos a 2 celdas a atacarlo por 3 s."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DrawbackData" format=3]
+
+[ext_resource type="Script" path="res://src/data/drawback_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"parasites"
+display_name = "Parásitos"
+rarity = 2
+value = 0.008
+radius = 0
+ai_cost = 5.0
+description = "Pierde 0,8% de su vida máxima por segundo."

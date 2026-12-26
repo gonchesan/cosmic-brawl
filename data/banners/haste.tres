@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BannerData" format=3]
+
+[ext_resource type="Script" path="res://src/data/banner_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"haste"
+display_name = "Estandarte del rayo"
+description = "Tu capitán y los aliados cerca de él atacan 15% más rápido."
+value = 0.15
+color = Color(0.98, 0.80, 0.20, 1)

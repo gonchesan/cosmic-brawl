@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BannerData" format=3]
+
+[ext_resource type="Script" path="res://src/data/banner_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"life"
+display_name = "Estandarte vital"
+description = "Tu capitán y los aliados cerca de él recuperan 1% de su vida por segundo."
+value = 0.01
+color = Color(0.40, 0.85, 0.42, 1)
